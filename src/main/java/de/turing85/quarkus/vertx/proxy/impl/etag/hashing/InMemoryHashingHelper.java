@@ -2,11 +2,13 @@ package de.turing85.quarkus.vertx.proxy.impl.etag.hashing;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Optional;
 
 import io.vertx.core.Future;
 import io.vertx.core.buffer.Buffer;
 import io.vertx.core.streams.ReadStream;
 import io.vertx.httpproxy.Body;
+import io.vertx.httpproxy.MediaType;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
@@ -25,8 +27,8 @@ public class InMemoryHashingHelper implements HashingHelper {
   }
 
   @Override
-  public Body body() {
-    return Body.body(buffer);
+  public Body body(final String mediaType) {
+    return Body.body(buffer, Optional.ofNullable(mediaType).map(MediaType::parse).orElse(null));
   }
 
   @Override

@@ -9,7 +9,7 @@ import io.vertx.httpproxy.Body;
 public interface HashingHelper {
   byte[] digest();
 
-  Body body();
+  Body body(String mediaType);
 
   void handleBuffer(Buffer data, ReadStream<Buffer> bodyStream);
 
