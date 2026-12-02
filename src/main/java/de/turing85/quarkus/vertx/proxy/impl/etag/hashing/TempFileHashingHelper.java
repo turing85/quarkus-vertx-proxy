@@ -38,8 +38,8 @@ public class TempFileHashingHelper implements HashingHelper {
   }
 
   @Override
-  public Body body() {
-    return Body.body(file);
+  public Body body(final String mediaType) {
+    return Body.body(file, -1L, mediaType);
   }
 
   @Override

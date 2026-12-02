@@ -71,13 +71,14 @@ class ETagInterceptor implements ProxyInterceptor {
 
   private Future<Void> handleETagFromHelper(final ProxyContext context,
       final HashingHelper helper) {
+    final String mediaType = context.response().getBody().mediaType();
     final String eTag = "\"%s\""
         .formatted(DatatypeConverter.printHexBinary(helper.digest()).toLowerCase(Locale.ROOT));
     context.response().putHeader(HttpHeaders.ETAG, eTag);
     if (shouldReturnNotModified(context, eTag)) {
       setReturnAsNotModified(context);
     } else {
-      context.response().setBody(helper.body());
+      context.response().setBody(helper.body(mediaType));
     }
     return context.sendResponse();
   }
@@ -101,7 +102,7 @@ class ETagInterceptor implements ProxyInterceptor {
   private static void setReturnAsNotModified(final ProxyContext context) {
     // @formatter:off
     context.response()
-        .setBody(Body.body(Buffer.buffer()))
+        .setBody(Body.body(Buffer.buffer(), null))
         .setStatusCode(Response.Status.NOT_MODIFIED.getStatusCode())
         .setStatusMessage(Response.Status.NOT_MODIFIED.getReasonPhrase())
         .headers()
